@@ -29,6 +29,7 @@ Databases, Information Systems Technology, Discrete Mathematics, Operations Rese
 
 ## Certifications
 
+- **Claude Code in Action**, Anthropic Academy · November 2026 · [Verify](https://academy.claude.com/verify/51e341b5cc0643072ee2fef811ce8717)
 - **Claude Code 101**, Anthropic Academy · November 2026 · [Verify](https://academy.claude.com/verify/eec5ddeaf06c63d80c001d9861ea46ec)
 
 ## Contact
