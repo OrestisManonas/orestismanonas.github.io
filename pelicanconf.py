@@ -29,7 +29,7 @@ DEFAULT_PAGINATION = False
 
 # Shown in the header / footer
 SOCIAL = (
-    ("GitHub", "https://github.com/OrestisManon"),
+    ("GitHub", "https://github.com/OrestisManonas"),
 )
 
 # No feeds while developing
