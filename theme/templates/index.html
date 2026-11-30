@@ -1,14 +1,20 @@
 {% extends "base.html" %}
+{% from "_macros.html" import post_list, project_cards with context %}
 {% block content %}
-<h1>Hi, I'm {{ AUTHOR }}.</h1>
-<p class="subtitle">{{ SITESUBTITLE }}</p>
-<h2>Posts</h2>
-<ul class="posts">
-  {% for article in articles %}
-  <li>
-    <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
-    <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
-  </li>
-  {% endfor %}
-</ul>
+<section class="intro">
+  <h1>Hi, I'm {{ AUTHOR }}.</h1>
+  <p class="subtitle">{{ SITESUBTITLE }}</p>
+  <p class="cta">
+    <a href="{{ SITEURL }}/projects/">See my projects</a>
+    {% if CV_FILE %}<a href="{{ SITEURL }}/files/{{ CV_FILE }}">Download CV</a>{% endif %}
+  </p>
+</section>
+
+<h2>Projects</h2>
+{{ project_cards(PROJECTS[:HOME_PROJECTS]) }}
+{% if PROJECTS|length > HOME_PROJECTS %}<p><a href="{{ SITEURL }}/projects/">All projects →</a></p>{% endif %}
+
+<h2>Latest posts</h2>
+{{ post_list(articles[:HOME_POSTS]) }}
+{% if articles|length > HOME_POSTS %}<p><a href="{{ SITEURL }}/blog/">All posts →</a></p>{% endif %}
 {% endblock %}

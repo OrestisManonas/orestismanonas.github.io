@@ -1,8 +1,14 @@
 Title: About
 
 Hi, I'm Orestis Manonas. I'm a developer who enjoys learning by building things.
+This site is where I collect my projects and write about what I learn along the way.
 
-I mostly work with **Python** and **C**, and I'm getting into web development.
-This blog is where I write about the projects I build and what I learn along the way.
+## Skills
 
-You can find my code on [GitHub](https://github.com/OrestisManonas).
+- **Languages:** Python, C, HTML, CSS
+- **Tools:** Git, GitHub, GitHub Actions, Pelican
+- **Currently learning:** web development
+
+## Contact
+
+The best way to reach me is through [GitHub](https://github.com/OrestisManonas).

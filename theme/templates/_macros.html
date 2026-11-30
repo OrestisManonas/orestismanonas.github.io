@@ -1,0 +1,26 @@
+{% macro post_list(posts) %}
+<ul class="posts">
+  {% for article in posts %}
+  <li>
+    <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+    <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro project_cards(projects) %}
+<div class="projects">
+  {% for p in projects %}
+  <article class="card">
+    <h3>{{ p.name }}</h3>
+    <p>{{ p.description }}</p>
+    {% if p.tech %}<ul class="tags">{% for t in p.tech %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+    <p class="links">
+      {% if p.repo %}<a href="{{ p.repo }}">Code</a>{% endif %}
+      {% if p.demo %}<a href="{{ p.demo }}">Live</a>{% endif %}
+    </p>
+  </article>
+  {% endfor %}
+</div>
+{% endmacro %}
