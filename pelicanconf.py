@@ -1,7 +1,7 @@
 # Settings for local development. Run: pelican -lr
 AUTHOR = "Orestis Manonas"
 SITENAME = "Orestis Manonas"
-SITESUBTITLE = "Developer working with Python and C. I build things and write about what I learn."
+SITESUBTITLE = "Aspiring software developer focused on AI & data. I build things and write about what I learn."
 SITEURL = ""
 
 PATH = "content"
