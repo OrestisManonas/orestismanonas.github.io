@@ -21,11 +21,16 @@
 <body>
   <header>
     <a class="logo" href="{{ SITEURL }}/">{{ SITENAME }}</a>
-    <nav>
+    <nav id="site-nav" class="site-nav">
       {% for key, link in MENU %}<a href="{{ SITEURL }}/{{ link }}">{{ T[key] }}</a>{% endfor %}
+    </nav>
+    <div class="controls">
       <a class="lang" href="{{ switch_url }}" hreflang="{{ OTHER_LANG }}" lang="{{ OTHER_LANG }}" title="{{ T.switch_title }}">{{ T.switch_label }}</a>
       <button id="theme-toggle" aria-label="{{ T.toggle_theme }}">◐</button>
-    </nav>
+      <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="{{ T.menu }}">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </header>
   <main>{% block content %}{% endblock %}</main>
   <footer>
@@ -39,6 +44,17 @@
       root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
       localStorage.setItem("theme", root.dataset.theme);
     });
+
+    // Phone menu: the ☰ button shows/hides the links.
+    // aria-expanded tells screen readers (and our CSS) whether it's open.
+    const menuButton = document.querySelector(".menu-toggle");
+    const nav = document.getElementById("site-nav");
+    function setMenu(open) {
+      nav.classList.toggle("open", open);
+      menuButton.setAttribute("aria-expanded", open);
+    }
+    menuButton.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
   </script>
 </body>
 </html>

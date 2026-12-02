@@ -65,6 +65,7 @@ T = {
     "code": "Code",
     "live": "Live",
     "no_posts": "No posts yet.",
+    "menu": "Menu",
     "toggle_theme": "Toggle dark mode",
     "switch_label": "ΕΛ",
     "switch_title": "Ελληνικά",

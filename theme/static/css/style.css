@@ -1,28 +1,46 @@
+/* ---------- Colours (light + dark) ---------- */
 :root { --bg: #fdfdfc; --fg: #1d1d1f; --muted: #6b6b70; --accent: #2b6cb0; --code: #f1f1ef; --border: #e3e3e0; }
 [data-theme="dark"] { --bg: #151517; --fg: #ececee; --muted: #9a9aa0; --accent: #7fb3ff; --code: #232326; --border: #333338; }
+
+/* ---------- Base ---------- */
 * { box-sizing: border-box; }
 body { margin: 0 auto; max-width: 42rem; padding: 0 1.25rem; font: 18px/1.65 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
-header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; }
-.logo { font-weight: 700; color: var(--fg); text-decoration: none; }
-nav a { margin-left: 1rem; }
 a { color: var(--accent); }
-button { background: none; border: 0; color: var(--fg); font-size: 1.1rem; cursor: pointer; margin-left: 1rem; }
-.subtitle, time { color: var(--muted); }
-time { font-size: .9rem; }
-.posts { list-style: none; padding: 0; }
-.posts li { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; }
-pre, code { font-family: ui-monospace, Menlo, monospace; font-size: .9em; background: var(--code); border-radius: 4px; }
-code { padding: .1em .3em; }
-pre { padding: 1rem; overflow-x: auto; }
-pre code { padding: 0; }
 img { max-width: 100%; }
-footer { padding: 3rem 0 2rem; color: var(--muted); font-size: .9rem; }
-nav a { text-decoration: none; }
+h1, h2, h3 { line-height: 1.25; }
 h2 { margin-top: 2.5rem; }
+.muted, .subtitle, time { color: var(--muted); }
+time { font-size: .9rem; }
+
+/* ---------- Header: logo | menu links | language, theme, ☰ ---------- */
+header { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; padding: 1.5rem 0; }
+.logo { margin-right: auto; font-weight: 700; color: var(--fg); text-decoration: none; }
+.site-nav { display: flex; gap: 1.25rem; }
+.site-nav a { text-decoration: none; }
+.controls { display: flex; align-items: center; gap: .75rem; }
+.controls button { background: none; border: 0; padding: 0; color: var(--fg); font-size: 1.1rem; cursor: pointer; }
+.lang { font-size: .8rem; font-weight: 600; padding: .1rem .45rem; border: 1px solid var(--border); border-radius: 4px; text-decoration: none; }
+
+/* The ☰ button: three stripes that turn into an ✕ when the menu is open.
+   Hidden on big screens - only the phone layout below shows it. */
+.menu-toggle { display: none; }
+.menu-toggle span { display: block; width: 22px; height: 2px; border-radius: 2px; background: var(--fg); transition: transform .2s, opacity .2s; }
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Home ---------- */
 .intro { padding: 1rem 0 .5rem; }
 .intro h1 { margin-bottom: .25rem; }
-.cta a { display: inline-block; margin-right: .75rem; padding: .45rem .9rem; border: 1px solid var(--accent); border-radius: 6px; text-decoration: none; }
+.cta { display: flex; flex-wrap: wrap; gap: .75rem; }
+.cta a { display: inline-block; padding: .45rem .9rem; border: 1px solid var(--accent); border-radius: 6px; text-decoration: none; }
 .cta a:first-child { background: var(--accent); color: var(--bg); }
+
+/* ---------- Post lists ---------- */
+.posts { list-style: none; padding: 0; }
+.posts li { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; }
+
+/* ---------- Project cards ---------- */
 .projects { display: grid; gap: 1rem; }
 .card { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; }
 .card h3 { margin: 0 0 .25rem; }
@@ -30,5 +48,34 @@ h2 { margin-top: 2.5rem; }
 .tags { list-style: none; padding: 0; margin: .5rem 0; display: flex; flex-wrap: wrap; gap: .4rem; }
 .tags li { font-size: .8rem; padding: .1rem .55rem; border-radius: 999px; background: var(--code); color: var(--muted); }
 .links a { margin-right: 1rem; }
-.lang { font-size: .8rem; font-weight: 600; padding: .1rem .45rem; border: 1px solid var(--border); border-radius: 4px; }
-.muted { color: var(--muted); }
+
+/* ---------- Code ---------- */
+pre, code { font-family: ui-monospace, Menlo, monospace; font-size: .9em; background: var(--code); border-radius: 4px; }
+code { padding: .1em .3em; }
+pre { padding: 1rem; overflow-x: auto; }
+pre code { padding: 0; }
+
+/* ---------- Footer ---------- */
+footer { padding: 3rem 0 2rem; color: var(--muted); font-size: .9rem; }
+
+/* ---------- Phones (screens 640px wide or less) ---------- */
+@media (max-width: 640px) {
+  body { font-size: 17px; padding: 0 1rem; }
+  header { padding: .75rem 0; }
+  h1 { font-size: 1.75rem; }
+
+  /* Bigger tap targets: fingers need ~44px */
+  .controls { gap: .25rem; }
+  .controls button, .lang { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .lang { border: 0; font-size: .9rem; }
+
+  .menu-toggle { display: inline-flex; flex-direction: column; gap: 5px; }
+
+  /* The menu drops down below the header as a full-width list */
+  .site-nav { display: none; order: 3; width: 100%; flex-direction: column; gap: 0; border-top: 1px solid var(--border); }
+  .site-nav.open { display: flex; }
+  .site-nav a { padding: .8rem 0; border-bottom: 1px solid var(--border); color: var(--fg); font-size: 1.05rem; }
+
+  /* Post title above its date instead of squeezed side by side */
+  .posts li { flex-direction: column; gap: 0; padding: .5rem 0; }
+}
