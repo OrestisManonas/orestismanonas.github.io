@@ -1,3 +1,8 @@
+{#- Each page template sets current_path (e.g. "about/") before extending this file.
+    The language switch uses it to link to the same page in the other language. -#}
+{%- set current_path = current_path|default("") -%}
+{%- set has_translation = current_path in OTHER_LANG_PATHS -%}
+{%- set switch_url = OTHER_LANG_URL ~ "/" ~ (current_path if has_translation else "") -%}
 <!doctype html>
 <html lang="{{ DEFAULT_LANG }}">
 <head>
@@ -5,7 +10,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ SITENAME }}{% endblock %}</title>
   <meta name="description" content="{{ SITESUBTITLE }}">
-  <link rel="stylesheet" href="{{ SITEURL }}/theme/css/style.css">
+  <link rel="stylesheet" href="{{ ROOT_URL }}/theme/css/style.css">
+  {% if has_translation %}<link rel="alternate" hreflang="{{ OTHER_LANG }}" href="{{ switch_url }}">{% endif %}
   {% if FEED_ALL_ATOM %}<link rel="alternate" type="application/atom+xml" href="{{ SITEURL }}/{{ FEED_ALL_ATOM }}" title="{{ SITENAME }}">{% endif %}
   <script>
     const t = localStorage.getItem("theme");
@@ -16,15 +22,16 @@
   <header>
     <a class="logo" href="{{ SITEURL }}/">{{ SITENAME }}</a>
     <nav>
-      {% for title, link in MENU %}<a href="{{ SITEURL }}/{{ link }}">{{ title }}</a>{% endfor %}
-      <button id="theme-toggle" aria-label="Toggle dark mode">◐</button>
+      {% for key, link in MENU %}<a href="{{ SITEURL }}/{{ link }}">{{ T[key] }}</a>{% endfor %}
+      <a class="lang" href="{{ switch_url }}" hreflang="{{ OTHER_LANG }}" lang="{{ OTHER_LANG }}" title="{{ T.switch_title }}">{{ T.switch_label }}</a>
+      <button id="theme-toggle" aria-label="{{ T.toggle_theme }}">◐</button>
     </nav>
   </header>
   <main>{% block content %}{% endblock %}</main>
   <footer>
     © {{ AUTHOR }}
     {% for name, link in SOCIAL %} · <a href="{{ link }}">{{ name }}</a>{% endfor %}
-    {% if CV_FILE %} · <a href="{{ SITEURL }}/files/{{ CV_FILE }}">CV</a>{% endif %}
+    {% if CV_FILE %} · <a href="{{ ROOT_URL }}/files/{{ CV_FILE }}">CV</a>{% endif %}
   </footer>
   <script>
     document.getElementById("theme-toggle").addEventListener("click", () => {

@@ -1,3 +1,4 @@
+{% set current_path = article.url %}
 {% extends "base.html" %}
 {% block title %}{{ article.title }} – {{ SITENAME }}{% endblock %}
 {% block content %}
@@ -6,5 +7,5 @@
   <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
   {{ article.content }}
 </article>
-<p><a href="{{ SITEURL }}/">← All posts</a></p>
+<p><a href="{{ SITEURL }}/blog/">{{ T.back_to_posts }}</a></p>
 {% endblock %}

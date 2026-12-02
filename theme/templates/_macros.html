@@ -1,4 +1,5 @@
 {% macro post_list(posts) %}
+{% if posts %}
 <ul class="posts">
   {% for article in posts %}
   <li>
@@ -7,18 +8,21 @@
   </li>
   {% endfor %}
 </ul>
+{% else %}
+<p class="muted">{{ T.no_posts }}</p>
+{% endif %}
 {% endmacro %}
 
 {% macro project_cards(projects) %}
 <div class="projects">
   {% for p in projects %}
   <article class="card">
-    <h3>{{ p.name }}</h3>
-    <p>{{ p.description }}</p>
+    <h3>{{ p.name[DEFAULT_LANG] }}</h3>
+    <p>{{ p.description[DEFAULT_LANG] }}</p>
     {% if p.tech %}<ul class="tags">{% for t in p.tech %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
     <p class="links">
-      {% if p.repo %}<a href="{{ p.repo }}">Code</a>{% endif %}
-      {% if p.demo %}<a href="{{ p.demo }}">Live</a>{% endif %}
+      {% if p.repo %}<a href="{{ p.repo }}">{{ T.code }}</a>{% endif %}
+      {% if p.demo %}<a href="{{ p.demo }}">{{ T.live }}</a>{% endif %}
     </p>
   </article>
   {% endfor %}

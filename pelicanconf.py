@@ -1,20 +1,37 @@
-# Settings for local development. Run: pelican -lr
+# Settings for the ENGLISH site (the main one) during local development.
+# The Greek site reuses everything here and overrides a few things in pelicanconf_el.py.
+# Run both with: make dev
+from pathlib import Path
+
+LANG = "en"
+OTHER_LANG = "el"
+
 AUTHOR = "Orestis Manonas"
 SITENAME = "Orestis Manonas"
 SITESUBTITLE = "Aspiring software developer focused on AI & data. I build things and write about what I learn."
-SITEURL = ""
+
+# ROOT_URL is the address of the whole site; SITEURL is where *this language* lives.
+# English is at the root, Greek is at ROOT_URL/el
+ROOT_URL = ""
+SITEURL = ROOT_URL
+OTHER_LANG_URL = ROOT_URL + "/el"
 
 PATH = "content"
+READERS = {"rst": None}  # we only write Markdown
 THEME = "theme"
 TIMEZONE = "Europe/Athens"
-DEFAULT_LANG = "en"
+DEFAULT_LANG = LANG
 DEFAULT_DATE_FORMAT = "%d %b %Y"
 
-ARTICLE_PATHS = ["posts"]
-PAGE_PATHS = ["pages"]
+# Each language has its own folder: content/en/... and content/el/...
+ARTICLE_PATHS = [f"{LANG}/posts"]
+PAGE_PATHS = [f"{LANG}/pages"]
 STATIC_PATHS = ["images", "files"]
 
-# Clean URLs: /posts/my-first-post/, /about/, /projects/, /blog/
+# URLs come from the FILE NAME (not the title), so content/en/pages/about.md and
+# content/el/pages/about.md become /about/ and /el/about/ - that's how the
+# language switch finds the matching page.
+SLUGIFY_SOURCE = "basename"
 ARTICLE_URL = "posts/{slug}/"
 ARTICLE_SAVE_AS = "posts/{slug}/index.html"
 PAGE_URL = "{slug}/"
@@ -32,11 +49,32 @@ DEFAULT_PAGINATION = False
 HOME_POSTS = 5
 HOME_PROJECTS = 3
 
-# Menu at the top of every page
+# Every piece of text that the theme shows (menus, buttons, headings).
+# pelicanconf_el.py has the Greek version of this.
+T = {
+    "greeting": "Hi, I'm Orestis Manonas.",
+    "blog": "Blog",
+    "projects": "Projects",
+    "about": "About",
+    "see_projects": "See my projects",
+    "download_cv": "Download CV",
+    "latest_posts": "Latest posts",
+    "all_posts": "All posts →",
+    "all_projects": "All projects →",
+    "back_to_posts": "← All posts",
+    "code": "Code",
+    "live": "Live",
+    "no_posts": "No posts yet.",
+    "toggle_theme": "Toggle dark mode",
+    "switch_label": "ΕΛ",
+    "switch_title": "Ελληνικά",
+}
+
+# Menu at the top of every page: (key in T, link)
 MENU = (
-    ("Blog", "blog/"),
-    ("Projects", "projects/"),
-    ("About", "about/"),
+    ("blog", "blog/"),
+    ("projects", "projects/"),
+    ("about", "about/"),
 )
 
 # Shown in the footer
@@ -48,23 +86,43 @@ SOCIAL = (
 CV_FILE = None
 
 # Your projects, newest first. Each one is a card on the Projects page.
+# "name" and "description" have an English and a Greek version.
 # "repo" and "demo" are optional - leave them out if there isn't one.
 PROJECTS = [
     {
-        "name": "Personal website & blog",
-        "description": "This site. A static blog built with Pelican, a custom HTML/CSS theme "
-                       "with dark mode, and automatic deploys to GitHub Pages with GitHub Actions.",
+        "name": {"en": "Personal website & blog", "el": "Προσωπική ιστοσελίδα & blog"},
+        "description": {
+            "en": "This site. A bilingual static site built with Pelican, a custom HTML/CSS theme "
+                  "with dark mode, and automatic deploys to GitHub Pages with GitHub Actions.",
+            "el": "Αυτή η ιστοσελίδα. Δίγλωσσο στατικό site φτιαγμένο με Pelican, δικό μου θέμα "
+                  "σε HTML/CSS με σκοτεινή λειτουργία και αυτόματη δημοσίευση στο GitHub Pages "
+                  "μέσω GitHub Actions.",
+        },
         "tech": ["Python", "Pelican", "HTML", "CSS", "GitHub Actions"],
         "repo": "https://github.com/OrestisManonas/orestismanonas.github.io",
         "demo": "https://orestismanonas.github.io",
     },
     # {
-    #     "name": "Next project",
-    #     "description": "What it does and what you learned building it.",
+    #     "name": {"en": "Next project", "el": "Επόμενο έργο"},
+    #     "description": {"en": "What it does.", "el": "Τι κάνει."},
     #     "tech": ["Python"],
     #     "repo": "https://github.com/OrestisManonas/next-project",
     # },
 ]
+
+
+# --- Language switch -------------------------------------------------------
+# Lists which pages exist in a language, so the switch can link straight to the
+# translated page, or to the other language's home page if there isn't one.
+def existing_paths(lang):
+    root = Path(__file__).resolve().parent / "content" / lang
+    paths = {"", "blog/"}
+    paths |= {f"posts/{f.stem}/" for f in (root / "posts").glob("*.md")}
+    paths |= {f"{f.stem}/" for f in (root / "pages").glob("*.md")}
+    return paths
+
+
+OTHER_LANG_PATHS = existing_paths(OTHER_LANG)
 
 # No feeds while developing
 FEED_ALL_ATOM = None

@@ -1,20 +1,21 @@
+{% set current_path = "" %}
 {% extends "base.html" %}
 {% from "_macros.html" import post_list, project_cards with context %}
 {% block content %}
 <section class="intro">
-  <h1>Hi, I'm {{ AUTHOR }}.</h1>
+  <h1>{{ T.greeting }}</h1>
   <p class="subtitle">{{ SITESUBTITLE }}</p>
   <p class="cta">
-    <a href="{{ SITEURL }}/projects/">See my projects</a>
-    {% if CV_FILE %}<a href="{{ SITEURL }}/files/{{ CV_FILE }}">Download CV</a>{% endif %}
+    <a href="{{ SITEURL }}/projects/">{{ T.see_projects }}</a>
+    {% if CV_FILE %}<a href="{{ ROOT_URL }}/files/{{ CV_FILE }}">{{ T.download_cv }}</a>{% endif %}
   </p>
 </section>
 
-<h2>Projects</h2>
+<h2>{{ T.projects }}</h2>
 {{ project_cards(PROJECTS[:HOME_PROJECTS]) }}
-{% if PROJECTS|length > HOME_PROJECTS %}<p><a href="{{ SITEURL }}/projects/">All projects →</a></p>{% endif %}
+{% if PROJECTS|length > HOME_PROJECTS %}<p><a href="{{ SITEURL }}/projects/">{{ T.all_projects }}</a></p>{% endif %}
 
-<h2>Latest posts</h2>
+<h2>{{ T.latest_posts }}</h2>
 {{ post_list(articles[:HOME_POSTS]) }}
-{% if articles|length > HOME_POSTS %}<p><a href="{{ SITEURL }}/blog/">All posts →</a></p>{% endif %}
+{% if articles|length > HOME_POSTS %}<p><a href="{{ SITEURL }}/blog/">{{ T.all_posts }}</a></p>{% endif %}
 {% endblock %}

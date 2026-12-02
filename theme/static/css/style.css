@@ -30,3 +30,5 @@ h2 { margin-top: 2.5rem; }
 .tags { list-style: none; padding: 0; margin: .5rem 0; display: flex; flex-wrap: wrap; gap: .4rem; }
 .tags li { font-size: .8rem; padding: .1rem .55rem; border-radius: 999px; background: var(--code); color: var(--muted); }
 .links a { margin-right: 1rem; }
+.lang { font-size: .8rem; font-weight: 600; padding: .1rem .45rem; border: 1px solid var(--border); border-radius: 4px; }
+.muted { color: var(--muted); }

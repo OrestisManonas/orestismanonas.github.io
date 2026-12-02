@@ -1,32 +1,40 @@
 # orestismanonas.github.io
 
-My personal website: projects, blog and about me. Built with [Pelican](https://getpelican.com)
+My personal website in English and Greek: projects, blog and about me. Built with [Pelican](https://getpelican.com)
 (a Python static site generator) and deployed to GitHub Pages.
 
 Live at **https://orestismanonas.github.io**
 
+## Languages
+English is the main site (`/`), Greek lives at `/el/`. The **ΕΛ / EN** button in the
+header switches to the same page in the other language, or to that language's home page
+if the page hasn't been translated.
+
 ## Structure
 ```
-content/posts/     Blog posts (Markdown)
-content/pages/     About and Projects pages
-content/images/    Images
-content/files/     Downloads, e.g. your CV
-theme/             Custom HTML templates and CSS
-pelicanconf.py     Settings + the list of projects (PROJECTS)
-publishconf.py     Settings for the live site
-.github/workflows/ Automatic deploy on every push to main
+content/en/posts/   English blog posts (Markdown)
+content/en/pages/   English About and Projects pages
+content/el/posts/   Greek blog posts
+content/el/pages/   Greek About and Projects pages
+content/images/     Images (shared)
+content/files/      Downloads, e.g. your CV (shared)
+theme/              Custom HTML templates and CSS
+pelicanconf.py      English settings, menu text (T) and the list of projects (PROJECTS)
+pelicanconf_el.py   Greek settings: only what differs from English
+publishconf*.py     Settings for the live site
+Makefile            Shortcuts: make dev, make build
+.github/workflows/  Automatic deploy on every push to main
 ```
 
 ## Run locally
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-pelican -lr          # serves at http://localhost:8000 and rebuilds on changes
+.venv/bin/pip install -r requirements.txt
+make dev             # serves both languages at http://localhost:8000, rebuilds on save
 ```
 
 ## Add a blog post
-Create `content/posts/my-post.md`:
+Create `content/en/posts/my-post.md`:
 ```markdown
 Title: My post
 Date: 2026-12-01
@@ -34,9 +42,11 @@ Summary: One-line description.
 
 Post text in Markdown...
 ```
+To translate it, create `content/el/posts/my-post.md` with **the same file name**.
+The file name becomes the URL, and that's how the two versions are linked.
 
 ## Add a project
-Add an entry to `PROJECTS` in `pelicanconf.py` (name, description, tech, repo, demo).
+Add an entry to `PROJECTS` in `pelicanconf.py`. Name and description have an `en` and an `el` version.
 
 ## Add your CV
 Put the PDF in `content/files/` (e.g. `cv.pdf`) and set `CV_FILE = "cv.pdf"` in `pelicanconf.py`.
