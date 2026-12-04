@@ -19,7 +19,7 @@ OTHER_LANG_URL = ROOT_URL
 OUTPUT_PATH = "output/el"
 
 ARTICLE_PATHS = [f"{LANG}/posts"]
-PAGE_PATHS = [f"{LANG}/pages"]
+PAGE_PATHS = [f"{LANG}/pages", f"{LANG}/projects"]
 
 # Dates like 02/12/2026 (month names would need a Greek locale on the server)
 DEFAULT_DATE_FORMAT = "%d/%m/%Y"
@@ -40,6 +40,7 @@ T = {
     "back_to_posts": "← Όλες οι αναρτήσεις",
     "code": "Κώδικας",
     "live": "Ζωντανά",
+    "details": "Περισσότερα",
     "no_posts": "Δεν υπάρχουν ακόμα αναρτήσεις στα ελληνικά.",
     "menu": "Μενού",
     "toggle_theme": "Εναλλαγή σκοτεινής λειτουργίας",

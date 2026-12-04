@@ -25,7 +25,7 @@ DEFAULT_DATE_FORMAT = "%d %b %Y"
 
 # Each language has its own folder: content/en/... and content/el/...
 ARTICLE_PATHS = [f"{LANG}/posts"]
-PAGE_PATHS = [f"{LANG}/pages"]
+PAGE_PATHS = [f"{LANG}/pages", f"{LANG}/projects"]  # projects/ = one detailed page per project
 STATIC_PATHS = ["images", "files"]
 
 # URLs come from the FILE NAME (not the title), so content/en/pages/about.md and
@@ -64,6 +64,7 @@ T = {
     "back_to_posts": "← All posts",
     "code": "Code",
     "live": "Live",
+    "details": "Read more",
     "no_posts": "No posts yet.",
     "menu": "Menu",
     "toggle_theme": "Toggle dark mode",
@@ -88,8 +89,25 @@ CV_FILE = None
 
 # Your projects, newest first. Each one is a card on the Projects page.
 # "name" and "description" have an English and a Greek version.
-# "repo" and "demo" are optional - leave them out if there isn't one.
+# "page" (a detailed write-up on this site), "repo" and "demo" are optional - leave them out if there isn't one.
 PROJECTS = [
+    {
+        "name": {"en": "CVE severity prediction: LLM vs. classic ML",
+                 "el": "Πρόβλεψη σοβαρότητας CVE: LLM έναντι κλασικής μηχανικής μάθησης"},
+        "description": {
+            "en": "Can an LLM tell how dangerous a vulnerability is from its description? "
+                  "I built a leak-free dataset of 2,600 CVEs from the NVD API and compared a local "
+                  "3B LLM (3 prompt versions) with a TF-IDF baseline, using confidence intervals "
+                  "and a locked test set. The simple baseline won: 0.73 vs 0.36 macro-F1.",
+            "el": "Μπορεί ένα LLM να καταλάβει πόσο επικίνδυνη είναι μια ευπάθεια από την περιγραφή "
+                  "της; Έφτιαξα ένα καθαρό σύνολο δεδομένων 2.600 CVE από το NVD API και σύγκρινα ένα "
+                  "τοπικό LLM 3B (3 εκδοχές prompt) με ένα baseline TF-IDF, με διαστήματα εμπιστοσύνης "
+                  "και κλειδωμένο test set. Το απλό baseline κέρδισε: 0,73 έναντι 0,36 macro-F1.",
+        },
+        "tech": ["Python", "LLMs", "Ollama", "scikit-learn", "NVD API", "pytest"],
+        "repo": "https://github.com/OrestisManonas/cve-severity-eval",
+        "page": "projects/cve-severity-eval/",
+    },
     {
         "name": {"en": "Personal website & blog", "el": "Προσωπική ιστοσελίδα & blog"},
         "description": {
@@ -120,6 +138,7 @@ def existing_paths(lang):
     paths = {"", "blog/"}
     paths |= {f"posts/{f.stem}/" for f in (root / "posts").glob("*.md")}
     paths |= {f"{f.stem}/" for f in (root / "pages").glob("*.md")}
+    paths |= {f"projects/{f.stem}/" for f in (root / "projects").glob("*.md")}
     return paths
 
 

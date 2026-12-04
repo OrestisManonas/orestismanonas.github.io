@@ -17,10 +17,11 @@
 <div class="projects">
   {% for p in projects %}
   <article class="card">
-    <h3>{{ p.name[DEFAULT_LANG] }}</h3>
+    <h3>{% if p.page %}<a href="{{ SITEURL }}/{{ p.page }}">{{ p.name[DEFAULT_LANG] }}</a>{% else %}{{ p.name[DEFAULT_LANG] }}{% endif %}</h3>
     <p>{{ p.description[DEFAULT_LANG] }}</p>
     {% if p.tech %}<ul class="tags">{% for t in p.tech %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
     <p class="links">
+      {% if p.page %}<a href="{{ SITEURL }}/{{ p.page }}">{{ T.details }}</a>{% endif %}
       {% if p.repo %}<a href="{{ p.repo }}">{{ T.code }}</a>{% endif %}
       {% if p.demo %}<a href="{{ p.demo }}">{{ T.live }}</a>{% endif %}
     </p>
