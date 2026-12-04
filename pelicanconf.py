@@ -85,7 +85,7 @@ SOCIAL = (
 )
 
 # Your CV: put the PDF in content/files/ and set the name here, e.g. "cv.pdf"
-CV_FILE = None
+CV_FILE = "orestis-manonas-cv-en.pdf"
 
 # Your projects, newest first. Each one is a card on the Projects page.
 # "name" and "description" have an English and a Greek version.

@@ -35,3 +35,5 @@ Title: Σχετικά
 ## Επικοινωνία
 
 Ο καλύτερος τρόπος να επικοινωνήσετε μαζί μου είναι μέσω του [GitHub](https://github.com/OrestisManonas).
+
+**[Λήψη βιογραφικού (PDF)]({static}/files/orestis-manonas-cv-el.pdf)**

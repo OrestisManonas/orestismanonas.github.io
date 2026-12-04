@@ -48,8 +48,12 @@ The file name becomes the URL, and that's how the two versions are linked.
 ## Add a project
 Add an entry to `PROJECTS` in `pelicanconf.py`. Name and description have an `en` and an `el` version.
 
-## Add your CV
-Put the PDF in `content/files/` (e.g. `cv.pdf`) and set `CV_FILE = "cv.pdf"` in `pelicanconf.py`.
+## Update the CV
+The PDFs in `content/files/` are exported from the **public copies** of the CV in Google Drive
+("Orestis Manonas - CV" and "Ορέστης Μανώνας - Βιογραφικό"), which have no phone number.
+After changing a CV: update its public copy, export it as PDF (File → Download → PDF), and
+replace `orestis-manonas-cv-en.pdf` or `orestis-manonas-cv-el.pdf`. Each language links to its own
+CV (`CV_FILE` in `pelicanconf.py` and `pelicanconf_el.py`).
 
 ## Deploy
 Every push to `main` builds and publishes the site through GitHub Actions.

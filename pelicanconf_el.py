@@ -21,6 +21,9 @@ OUTPUT_PATH = "output/el"
 ARTICLE_PATHS = [f"{LANG}/posts"]
 PAGE_PATHS = [f"{LANG}/pages", f"{LANG}/projects"]
 
+# The Greek site offers the Greek CV
+CV_FILE = "orestis-manonas-cv-el.pdf"
+
 # Dates like 02/12/2026 (month names would need a Greek locale on the server)
 DEFAULT_DATE_FORMAT = "%d/%m/%Y"
 

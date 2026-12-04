@@ -35,3 +35,5 @@ Databases, Information Systems Technology, Discrete Mathematics, Operations Rese
 ## Contact
 
 The best way to reach me is through [GitHub](https://github.com/OrestisManonas).
+
+**[Download my CV (PDF)]({static}/files/orestis-manonas-cv-en.pdf)**
