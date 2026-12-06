@@ -1,13 +1,21 @@
 {% macro post_list(posts) %}
 {% if posts %}
-<ul class="posts">
+<div class="posts">
   {% for article in posts %}
-  <li>
-    <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
-    <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
-  </li>
+  {# Reading time: words / 200 per minute, rounded up #}
+  {% set minutes = ((article.content|striptags|wordcount) / 200)|round(0, 'ceil')|int %}
+  <article class="post-card">
+    <p class="post-meta">
+      <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
+      <span aria-hidden="true">·</span>
+      <span>{{ minutes }} {{ T.min_read }}</span>
+    </p>
+    <h3><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h3>
+    {% if article.summary %}<p class="excerpt">{{ article.summary|striptags }}</p>{% endif %}
+    <span class="read-more" aria-hidden="true">{{ T.read_post }} →</span>
+  </article>
   {% endfor %}
-</ul>
+</div>
 {% else %}
 <p class="muted">{{ T.no_posts }}</p>
 {% endif %}

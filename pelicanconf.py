@@ -65,6 +65,8 @@ T = {
     "code": "Code",
     "live": "Live",
     "details": "Read more",
+    "min_read": "min read",
+    "read_post": "Read post",
     "no_posts": "No posts yet.",
     "menu": "Menu",
     "toggle_theme": "Toggle dark mode",

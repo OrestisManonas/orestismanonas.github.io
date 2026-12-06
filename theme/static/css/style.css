@@ -36,9 +36,22 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem
 .cta a { display: inline-block; padding: .45rem .9rem; border: 1px solid var(--accent); border-radius: 6px; text-decoration: none; }
 .cta a:first-child { background: var(--accent); color: var(--bg); }
 
-/* ---------- Post lists ---------- */
-.posts { list-style: none; padding: 0; }
-.posts li { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; }
+/* ---------- Post cards ----------
+   Inspired by the project cards, but reads like a blog:
+   date + reading time on top, a bigger title, the summary,
+   and an accent stripe on the left. The whole card is clickable
+   (the title link is stretched over it with ::after). */
+.posts { display: grid; gap: 1.25rem; margin: 1rem 0; }
+.post-card { position: relative; padding: 1.1rem 1.25rem 1.1rem 1.4rem; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 4px 10px 10px 4px; background: var(--code); transition: transform .15s, box-shadow .15s; }
+.post-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, .12); }
+.post-meta { margin: 0; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: flex; gap: .5rem; }
+.post-meta time { font-size: inherit; }
+.post-card h3 { margin: .35rem 0 .5rem; font-size: 1.3rem; }
+.post-card h3 a { color: var(--fg); text-decoration: none; }
+.post-card h3 a::after { content: ""; position: absolute; inset: 0; }
+.post-card:hover h3 a, .post-card h3 a:focus-visible { color: var(--accent); }
+.excerpt { margin: 0 0 .6rem; color: var(--muted); font-size: .95rem; }
+.read-more { font-size: .9rem; font-weight: 600; color: var(--accent); }
 
 /* ---------- Project cards ---------- */
 .projects { display: grid; gap: 1rem; }
@@ -87,7 +100,7 @@ footer { padding: 3rem 0 2rem; color: var(--muted); font-size: .9rem; }
   .site-nav.open { display: flex; }
   .site-nav a { padding: .8rem 0; border-bottom: 1px solid var(--border); color: var(--fg); font-size: 1.05rem; }
 
-  /* Post title above its date instead of squeezed side by side */
-  .posts li { flex-direction: column; gap: 0; padding: .5rem 0; }
+  .post-card { padding: 1rem 1rem 1rem 1.15rem; }
+  .post-card h3 { font-size: 1.15rem; }
   .figures { grid-template-columns: 1fr; }
 }
