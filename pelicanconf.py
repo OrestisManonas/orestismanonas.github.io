@@ -98,13 +98,15 @@ PROJECTS = [
             "en": "Can an LLM tell how dangerous a vulnerability is from its description? "
                   "I built a leak-free dataset of 2,600 CVEs from the NVD API and compared a local "
                   "3B LLM (3 prompt versions) with a TF-IDF baseline, using confidence intervals "
-                  "and a locked test set. The simple baseline won: 0.73 vs 0.36 macro-F1.",
+                  "and a locked test set. Prompting reached 0.36 macro-F1 vs 0.73 for the baseline; "
+                  "fine-tuning the same model with LoRA on a free GPU raised it to 0.66.",
             "el": "Μπορεί ένα LLM να καταλάβει πόσο επικίνδυνη είναι μια ευπάθεια από την περιγραφή "
                   "της; Έφτιαξα ένα καθαρό σύνολο δεδομένων 2.600 CVE από το NVD API και σύγκρινα ένα "
                   "τοπικό LLM 3B (3 εκδοχές prompt) με ένα baseline TF-IDF, με διαστήματα εμπιστοσύνης "
-                  "και κλειδωμένο test set. Το απλό baseline κέρδισε: 0,73 έναντι 0,36 macro-F1.",
+                  "και κλειδωμένο test set. Με prompting το LLM έφτασε 0,36 macro-F1 έναντι 0,73 του "
+                  "baseline· με fine-tuning (LoRA) σε δωρεάν GPU ανέβηκε στο 0,66.",
         },
-        "tech": ["Python", "LLMs", "Ollama", "scikit-learn", "NVD API", "pytest"],
+        "tech": ["Python", "LLMs", "LoRA fine-tuning", "Ollama", "scikit-learn", "NVD API", "pytest"],
         "repo": "https://github.com/OrestisManonas/cve-severity-eval",
         "page": "projects/cve-severity-eval/",
     },
