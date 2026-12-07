@@ -94,6 +94,25 @@ CV_FILE = "orestis-manonas-cv-en.pdf"
 # "page" (a detailed write-up on this site), "repo" and "demo" are optional - leave them out if there isn't one.
 PROJECTS = [
     {
+        "name": {"en": "attack-rag: question answering over MITRE ATT&CK",
+                 "el": "attack-rag: απαντήσεις πάνω στο MITRE ATT&CK"},
+        "description": {
+            "en": "A RAG assistant that answers security questions from MITRE ATT&CK with "
+                  "citations, and the evaluation behind it: keyword vs embedding vs hybrid "
+                  "search on a hand-checked test set (hybrid: right technique in the top 5 for "
+                  "96%), citation checks that catch invented IDs, and an LLM judge validated "
+                  "against a human.",
+            "el": "Ένας βοηθός RAG που απαντά σε ερωτήσεις ασφάλειας από το MITRE ATT&CK με "
+                  "παραπομπές, και η αξιολόγησή του: αναζήτηση με λέξεις-κλειδιά, embeddings και "
+                  "υβριδική σε ελεγμένο σύνολο ερωτήσεων (υβριδική: σωστή τεχνική στις 5 πρώτες "
+                  "στο 96%), έλεγχοι που εντοπίζουν επινοημένες παραπομπές και LLM κριτής "
+                  "επαληθευμένος από άνθρωπο.",
+        },
+        "tech": ["Python", "RAG", "Embeddings", "Chroma", "BM25", "Ollama", "FastAPI", "Docker"],
+        "repo": "https://github.com/OrestisManonas/attack-rag",
+        "page": "projects/attack-rag/",
+    },
+    {
         "name": {"en": "Fine-tuning a small LLM with LoRA",
                  "el": "Fine-tuning ενός μικρού LLM με LoRA"},
         "description": {
