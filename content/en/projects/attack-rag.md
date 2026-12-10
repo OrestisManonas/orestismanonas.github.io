@@ -97,3 +97,23 @@ Search was measured on the 27 on-topic test questions (the 3 off-topic ones have
   trusting it.
 - **Honest limitations.** With 30 test questions the error bars are wide, and the README
   says so.
+
+## Product thinking: the PRD
+
+After building and measuring the assistant, I wrote a short **Product Requirements
+Document** for it, the way a product manager would before a team builds the next
+version. It answers:
+
+- **Who is it for?** A security analyst in the middle of an investigation (first), and
+  a junior analyst who is still learning the attack patterns.
+- **What problem does it solve?** Analysts need fast answers they can verify. Today they
+  choose between slow but reliable (searching ATT&CK by hand) and fast but untrustworthy
+  (a general chatbot that can invent technique IDs).
+- **How do we know it works?** Each goal is tied to a measured number, and the PRD also
+  says what is *not* measured yet (time saved for real users).
+- **What it will not do:** take actions on its own, cover all of cybersecurity, or
+  replace the analyst. A human always makes the final call.
+- **What comes next, and why:** first raise how often answers cite the correct technique (74% today), then show the
+  closest matches as hints when it isn't sure, then test with real users.
+
+**[Read the full PRD on GitHub](https://github.com/OrestisManonas/attack-rag/blob/main/docs/PRD.md)**
