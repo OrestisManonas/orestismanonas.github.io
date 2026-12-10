@@ -57,3 +57,8 @@ CV (`CV_FILE` in `pelicanconf.py` and `pelicanconf_el.py`).
 
 ## Deploy
 Every push to `main` builds and publishes the site through GitHub Actions.
+
+## License
+
+The site's code and theme are released under the [MIT License](LICENSE).
+The blog posts, project write-ups and images are © Orestis Manonas.
